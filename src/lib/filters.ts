@@ -1,50 +1,85 @@
-import { DIRECTORS, type DirectorId, type Film, type Genre } from "@/data/films";
-import { MAX_YEAR, MIN_YEAR, PINS, type Pin } from "@/data/pins";
+import type { MapRecord } from "@/data/records";
+import type { MapConfig } from "@/maps/schema";
+import { makeColorOf, numberOf, valuesOf } from "./records";
 
-export type Filters = {
-  query: string;
-  directors: DirectorId[]; // empty means all
-  genres: Genre[]; // empty means all; otherwise a film needs any one of them
-  country: string; // "" means all
-  from: number;
-  to: number;
-};
-
-export const NO_FILTERS: Filters = {
-  query: "",
-  directors: [],
-  genres: [],
-  country: "",
-  from: MIN_YEAR,
-  to: MAX_YEAR,
-};
+// What the reader has chosen, by the filter's position in the settings file.
+// A filter with no entry is not in use.
+export type FilterState = Record<number, string | string[] | [number, number]>;
 
 // Ignore case and accents, so "gorlitz" finds "Görlitz".
 const normalize = (text: string) =>
-  text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().trim();
+  text
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .toLowerCase()
+    .trim();
 
-export function filterPins(filters: Filters): Pin[] {
-  const query = normalize(filters.query);
-  return PINS.filter(({ film, location }) => {
-    if (film.year < filters.from || film.year > filters.to) return false;
-    if (filters.directors.length && !filters.directors.includes(film.director))
-      return false;
-    if (filters.genres.length && !film.genres.some((g) => filters.genres.includes(g)))
-      return false;
-    if (filters.country && location.country !== filters.country) return false;
-    return (
-      !query ||
-      [film.title, DIRECTORS[film.director].name, location.name, location.country].some(
-        (text) => normalize(text).includes(query),
-      )
-    );
-  });
+export function filterRecords(
+  config: MapConfig,
+  records: MapRecord[],
+  state: FilterState,
+) {
+  return records.filter((record) =>
+    config.filters.every((filter, i) => {
+      const chosen = state[i];
+      if (chosen === undefined || chosen.length === 0) return true;
+      switch (filter.type) {
+        case "search": {
+          const query = normalize(chosen as string);
+          return filter.fields.some((field) =>
+            valuesOf(record, field, config).some((v) => normalize(v).includes(query)),
+          );
+        }
+        case "range": {
+          const [from, to] = chosen as [number, number];
+          const value = numberOf(record, filter.field);
+          return value >= from && value <= to;
+        }
+        case "select":
+          return valuesOf(record, filter.field, config).includes(chosen as string);
+        default:
+          // Several choices in one filter mean "any of these".
+          return valuesOf(record, filter.field, config).some((value) =>
+            (chosen as string[]).includes(value),
+          );
+      }
+    }),
+  );
 }
 
-export function filmsFromPins(pins: Pin[]) {
-  const counts = new Map<Film, number>();
-  for (const { film } of pins) counts.set(film, (counts.get(film) ?? 0) + 1);
-  return [...counts]
-    .map(([film, pinCount]) => ({ film, pinCount }))
-    .sort((a, b) => b.film.year - a.film.year);
+export type Group = {
+  value: string;
+  records: MapRecord[];
+  color: string;
+  // The records with no value of their own, always listed last.
+  isOther: boolean;
+};
+
+export function groupRecords(
+  config: MapConfig,
+  records: MapRecord[],
+  colorOf: ReturnType<typeof makeColorOf>,
+): Group[] {
+  const { list } = config;
+  if (!list) return [];
+  const groups = new Map<string, MapRecord[]>();
+  for (const record of records)
+    for (const value of valuesOf(record, list.groupBy, config))
+      groups.set(value, [...(groups.get(value) ?? []), record]);
+
+  const { sort } = list;
+  const other = config.color.type === "categories" ? config.color.other.label : null;
+  const rank = (group: Group) =>
+    sort === "mostPins"
+      ? -group.records.length
+      : numberOf(group.records[0], sort.field) * (sort.order === "asc" ? 1 : -1);
+
+  return [...groups]
+    .map(([value, members]) => ({
+      value,
+      records: members,
+      color: colorOf(members[0]),
+      isOther: value === other,
+    }))
+    .sort((a, b) => Number(a.isOther) - Number(b.isOther) || rank(a) - rank(b));
 }

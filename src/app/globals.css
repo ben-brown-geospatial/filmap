@@ -35,7 +35,7 @@
 }
 
 /* Two overlaid sliders: only the thumbs take clicks, so both stay usable. */
-.year-range input {
+.range-filter input {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -46,7 +46,7 @@
   pointer-events: none;
 }
 
-.year-range input::-webkit-slider-thumb {
+.range-filter input::-webkit-slider-thumb {
   appearance: none;
   width: 18px;
   height: 18px;
@@ -57,7 +57,7 @@
   pointer-events: auto;
 }
 
-.year-range input::-moz-range-thumb {
+.range-filter input::-moz-range-thumb {
   box-sizing: border-box;
   width: 18px;
   height: 18px;

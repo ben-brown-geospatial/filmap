@@ -1,0 +1,24 @@
+{
+  "hot-desert": {
+    "zone": [
+      "BWh"
+    ]
+  },
+  "oceanic": {
+    "zone": [
+      "Cfb"
+    ]
+  },
+  "subpolar-oceanic": {
+    "zone": [
+      "Cfc"
+    ]
+  },
+  "saguaro": {},
+  "creosote-bush": {},
+  "smoke-tree": {},
+  "kit-fox": {},
+  "kangaroo-mouse": {},
+  "dune-species-together": {},
+  "oregon-dunes": {}
+}

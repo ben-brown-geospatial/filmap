@@ -1,0 +1,45 @@
+{
+  "slug": "films",
+  "title": "Film Map",
+  "intro": "Where films were really shot, colored by release year.",
+  "data": { "dataset": "film-locations" },
+  "view": { "center": [-30, 35], "zoom": 1.5 },
+  "color": {
+    "type": "ramp",
+    "field": "year",
+    "stops": ["#420a68", "#932667", "#dd513a", "#fca50a"]
+  },
+  "filters": [
+    {
+      "type": "search",
+      "fields": ["film", "director", "place", "country", "storyPlace"],
+      "placeholder": "Film, director, country or place"
+    },
+    {
+      "type": "range",
+      "field": "year",
+      "label": "Year",
+      "lowLabel": "older",
+      "highLabel": "newer"
+    },
+    { "type": "checkboxes", "field": "director", "label": "Director" },
+    { "type": "chips", "field": "genres", "label": "Genre" },
+    {
+      "type": "select",
+      "field": "country",
+      "label": "Filmed in",
+      "allLabel": "All countries"
+    }
+  ],
+  "list": {
+    "groupBy": "film",
+    "noun": { "one": "film", "many": "films" },
+    "details": "{year}, {director}",
+    "sort": { "field": "year", "order": "desc" }
+  },
+  "popup": {
+    "title": "{film} ({year})",
+    "lines": ["{place}", "As {storyPlace}", "{note}", "{precision}"],
+    "link": { "field": "source", "label": "Source", "missing": "No source yet" }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "template",
+  "title": "Map template",
+  "intro": "A blank globe, ready for data and settings.",
+  "data": {
+    "dataset": "blank"
+  },
+  "view": {
+    "center": [-30, 35],
+    "zoom": 1.5
+  }
+}
