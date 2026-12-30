@@ -1,0 +1,235 @@
+{
+  "slug": "dune",
+  "title": "The planets of Dune",
+  "intro": "The real places that played each world in Denis Villeneuve's trilogy, and other parts of Earth that match.",
+  "data": {
+    "dataset": "film-locations",
+    "where": {
+      "film": ["Dune", "Dune: Part Two", "Dune: Part Three"]
+    }
+  },
+  "view": {
+    "center": [22, 28],
+    "zoom": 1.7
+  },
+  "color": {
+    "type": "categories",
+    "field": "storyPlace",
+    "values": {
+      "Arrakis": "#e0660b",
+      "Caladan": "#2a78d6",
+      "Kaitain": "#0a8f6a",
+      "Giedi Prime": "#27272a",
+      "Enfeil": "#b5179e"
+    },
+    "other": {
+      "label": "Studio sets and unspecified",
+      "color": "#a1a1aa"
+    }
+  },
+  "layers": [
+    {
+      "id": "hot-desert",
+      "group": "Places with a similar climate",
+      "label": "Like Arrakis: hot desert",
+      "about": "Six of the seven Arrakis pins have this climate. Petra is a slightly cooler desert.",
+      "file": "hot-desert",
+      "style": {
+        "type": "area",
+        "color": "#e0660b"
+      },
+      "credit": "Climate: Rubel et al. 2017",
+      "on": true
+    },
+    {
+      "id": "oceanic",
+      "group": "Places with a similar climate",
+      "label": "Like Caladan: oceanic",
+      "about": "All three Caladan pins have this climate: mild, wet and windy, much like the planet in the book.",
+      "file": "oceanic",
+      "style": {
+        "type": "area",
+        "color": "#2a78d6"
+      },
+      "credit": "Climate: Rubel et al. 2017"
+    },
+    {
+      "id": "subpolar-oceanic",
+      "group": "Places with a similar climate",
+      "label": "Like Enfeil: subpolar oceanic",
+      "about": "The climate of the Icelandic beach that played Enfeil. It is rare on Earth.",
+      "file": "subpolar-oceanic",
+      "style": {
+        "type": "area",
+        "color": "#b5179e"
+      },
+      "credit": "Climate: Rubel et al. 2017"
+    },
+    {
+      "id": "dune-species-together",
+      "group": "Species from the book",
+      "label": "Where they live together",
+      "about": "The one area where saguaro, creosote bush, smoke tree and kit fox ranges all overlap. The films never went there.",
+      "file": "dune-species-together",
+      "style": {
+        "type": "area",
+        "color": "#18181b"
+      },
+      "credit": "Plant ranges: USGS, Little's Atlas; Mammal ranges: PHYLACINE 1.2",
+      "view": {
+        "center": [-113.7, 33],
+        "zoom": 5.5
+      }
+    },
+    {
+      "id": "kangaroo-mouse",
+      "group": "Species from the book",
+      "label": "Kangaroo mouse",
+      "about": "Muad'Dib, the animal Paul is named after. The real ones live in the Great Basin of the western United States. Shown in squares of about 100 km.",
+      "file": "kangaroo-mouse",
+      "style": {
+        "type": "area",
+        "color": "#7c3aed"
+      },
+      "evidence": {
+        "label": "Species list",
+        "url": "https://dune.fandom.com/wiki/Pardot_Kynes"
+      },
+      "credit": "Mammal ranges: PHYLACINE 1.2",
+      "view": {
+        "center": [-112, 34],
+        "zoom": 3.8
+      }
+    },
+    {
+      "id": "kit-fox",
+      "group": "Species from the book",
+      "label": "Kit fox",
+      "about": "Brought to Arrakis to burrow and open up the soil. Shown in squares of about 100 km.",
+      "file": "kit-fox",
+      "style": {
+        "type": "area",
+        "color": "#be123c"
+      },
+      "evidence": {
+        "label": "Species list",
+        "url": "https://dune.fandom.com/wiki/Pardot_Kynes"
+      },
+      "credit": "Mammal ranges: PHYLACINE 1.2",
+      "view": {
+        "center": [-112, 34],
+        "zoom": 3.8
+      }
+    },
+    {
+      "id": "saguaro",
+      "group": "Species from the book",
+      "label": "Saguaro",
+      "about": "Planted on Arrakis once the first grasses had taken hold.",
+      "file": "saguaro",
+      "style": {
+        "type": "area",
+        "color": "#15803d"
+      },
+      "evidence": {
+        "label": "Species list",
+        "url": "https://dune.fandom.com/wiki/Pardot_Kynes"
+      },
+      "credit": "Plant ranges: USGS, Little's Atlas",
+      "view": {
+        "center": [-112, 34],
+        "zoom": 3.8
+      }
+    },
+    {
+      "id": "creosote-bush",
+      "group": "Species from the book",
+      "label": "Creosote bush",
+      "about": "Among the last shrubs planted. This is the North American species.",
+      "file": "creosote-bush",
+      "style": {
+        "type": "area",
+        "color": "#a16207"
+      },
+      "evidence": {
+        "label": "Species list",
+        "url": "https://dune.fandom.com/wiki/Pardot_Kynes"
+      },
+      "credit": "Plant ranges: USGS, Little's Atlas",
+      "view": {
+        "center": [-112, 34],
+        "zoom": 3.8
+      }
+    },
+    {
+      "id": "smoke-tree",
+      "group": "Species from the book",
+      "label": "Smoke tree",
+      "about": "Planted alongside creosote bush. This assumes Herbert meant the desert smoke tree of the Southwest.",
+      "file": "smoke-tree",
+      "style": {
+        "type": "area",
+        "color": "#0e7490"
+      },
+      "evidence": {
+        "label": "Species list",
+        "url": "https://dune.fandom.com/wiki/Pardot_Kynes"
+      },
+      "credit": "Plant ranges: USGS, Little's Atlas",
+      "view": {
+        "center": [-112, 34],
+        "zoom": 3.8
+      }
+    },
+    {
+      "id": "oregon-dunes",
+      "group": "Beyond the films",
+      "label": "Where the idea began",
+      "about": "The Oregon Dunes near Florence. Herbert came in the 1950s to write about a project that planted grass to stop the moving sand. The climate is mild and rainy, not desert.",
+      "file": "oregon-dunes",
+      "style": {
+        "type": "point",
+        "color": "#18181b"
+      },
+      "evidence": {
+        "label": "Oregon Encyclopedia",
+        "url": "https://www.oregonencyclopedia.org/articles/herbert-frank-and-the-dune-series/"
+      },
+      "view": {
+        "center": [-122, 43.5],
+        "zoom": 5
+      }
+    }
+  ],
+  "filters": [
+    {
+      "type": "checkboxes",
+      "field": "film",
+      "label": "Film"
+    },
+    {
+      "type": "select",
+      "field": "country",
+      "label": "Filmed in",
+      "allLabel": "All countries"
+    }
+  ],
+  "list": {
+    "groupBy": "storyPlace",
+    "noun": {
+      "one": "story place",
+      "many": "story places"
+    },
+    "details": "{country}",
+    "sort": "mostPins"
+  },
+  "popup": {
+    "title": "{place}",
+    "lines": ["As {storyPlace}", "{note}", "{film} ({year})", "{precision}"],
+    "link": {
+      "field": "source",
+      "label": "Source",
+      "missing": "No source yet"
+    }
+  }
+}

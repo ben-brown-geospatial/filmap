@@ -32,6 +32,17 @@ export const GENRES = [
 
 export type Genre = (typeof GENRES)[number];
 
+// Places in the stories, listed once so that spellings never split.
+export const STORY_PLACES = [
+  "Arrakis",
+  "Caladan",
+  "Enfeil",
+  "Giedi Prime",
+  "Kaitain",
+] as const;
+
+export type StoryPlace = (typeof STORY_PLACES)[number];
+
 export type FilmingLocation = {
   name: string;
   // Where it was filmed, not where the story is set.
@@ -39,6 +50,8 @@ export type FilmingLocation = {
   lat: number;
   lng: number;
   precision: Precision;
+  // What this spot played in the film. Add it only when a source says so.
+  storyPlace?: StoryPlace;
   note?: string;
   // Missing when the location is from general knowledge and still needs a source.
   source?: string;
@@ -77,6 +90,12 @@ const MOVIE_LOCATIONS_MILLERS =
   "https://movie-locations.com/movies/m/Millers-Crossing.php";
 const MOVIE_LOCATIONS_BARTON =
   "https://movie-locations.com/movies/b/Barton-Fink.php";
+const DUNE_ONE = "https://movie-locations.com/movies/d/Dune-Part-One.php";
+const DUNE_TWO = "https://movie-locations.com/movies/d/Dune-Part-Two.php";
+const MENTAL_FLOSS =
+  "https://www.mentalfloss.com/entertainment/movies/dune-filming-locations";
+const THE_NATIONAL =
+  "https://thenationalnews.com/arts-culture/film-tv/2026/12/24/inside-dune-part-threes-abu-dhabi-shoot-from-sunrises-to-sandworms";
 
 export const FILMS: Film[] = [
   {
@@ -329,8 +348,9 @@ export const FILMS: Film[] = [
         lat: 29.5765,
         lng: 35.4199,
         precision: "approx",
-        note: "Arrakis",
-        source: wiki("Dune_(2021_film)"),
+        storyPlace: "Arrakis",
+        note: "The rocky desert, home of the Fremen",
+        source: DUNE_ONE,
       },
       {
         name: "Liwa Oasis, UAE",
@@ -338,8 +358,9 @@ export const FILMS: Film[] = [
         lat: 23.13,
         lng: 53.77,
         precision: "area",
-        note: "Arrakis",
-        source: wiki("Dune_(2021_film)"),
+        storyPlace: "Arrakis",
+        note: "The dunes where spice is mined",
+        source: DUNE_ONE,
       },
       {
         name: "Stadlandet, Norway",
@@ -347,8 +368,19 @@ export const FILMS: Film[] = [
         lat: 62.15,
         lng: 5.2,
         precision: "area",
-        note: "Caladan",
-        source: wiki("Dune_(2021_film)"),
+        storyPlace: "Caladan",
+        note: "Myresanden beach, where Paul watches the ship",
+        source: DUNE_ONE,
+      },
+      {
+        name: "Kinn Island, Norway",
+        country: "Norway",
+        lat: 61.56,
+        lng: 4.76,
+        precision: "area",
+        storyPlace: "Caladan",
+        note: "Kinnaklova, a coastal mountain split in two",
+        source: DUNE_ONE,
       },
       {
         name: "Origo Studios, Budapest",
@@ -356,7 +388,7 @@ export const FILMS: Film[] = [
         lat: 47.5795,
         lng: 19.157,
         precision: "approx",
-        note: "Interiors and the Arrakeen backlot",
+        note: "Interiors for several planets and the Arrakeen backlot",
         source: wiki("Dune_(2021_film)"),
       },
     ],
@@ -373,26 +405,9 @@ export const FILMS: Film[] = [
         lat: 45.752,
         lng: 11.913,
         precision: "approx",
-        note: "The imperial court",
-        source: wiki("Dune:_Part_Two"),
-      },
-      {
-        name: "Wadi Rum, Jordan",
-        country: "Jordan",
-        lat: 29.5765,
-        lng: 35.4199,
-        precision: "approx",
-        note: "Arrakis",
-        source: wiki("Dune:_Part_Two"),
-      },
-      {
-        name: "Liwa Oasis, UAE",
-        country: "United Arab Emirates",
-        lat: 23.13,
-        lng: 53.77,
-        precision: "area",
-        note: "Arrakis dunes",
-        source: wiki("Dune:_Part_Two"),
+        storyPlace: "Kaitain",
+        note: "The imperial gardens, with Princess Irulan",
+        source: DUNE_TWO,
       },
       {
         name: "Fiume Road Graveyard, Budapest",
@@ -400,7 +415,59 @@ export const FILMS: Film[] = [
         lat: 47.495,
         lng: 19.09,
         precision: "approx",
-        source: wiki("Dune:_Part_Two"),
+        storyPlace: "Kaitain",
+        note: "The palace grounds, where the Emperor receives Paul's challenge",
+        source: DUNE_TWO,
+      },
+      {
+        name: "Hungexpo, Budapest",
+        country: "Hungary",
+        lat: 47.4945,
+        lng: 19.1195,
+        precision: "approx",
+        storyPlace: "Giedi Prime",
+        note: "The black and white sets of the Harkonnen homeworld",
+        source: DUNE_TWO,
+      },
+      {
+        name: "Wadi Rum, Jordan",
+        country: "Jordan",
+        lat: 29.5765,
+        lng: 35.4199,
+        precision: "approx",
+        storyPlace: "Arrakis",
+        note: "The rockier landscapes",
+        source: DUNE_TWO,
+      },
+      {
+        name: "Al Siq, Petra, Jordan",
+        country: "Jordan",
+        lat: 30.3225,
+        lng: 35.4515,
+        precision: "approx",
+        storyPlace: "Arrakis",
+        note: "The gorge the Fremen pass through",
+        source: DUNE_TWO,
+      },
+      {
+        name: "Liwa Oasis, UAE",
+        country: "United Arab Emirates",
+        lat: 23.13,
+        lng: 53.77,
+        precision: "area",
+        storyPlace: "Arrakis",
+        note: "The dunes",
+        source: DUNE_TWO,
+      },
+      {
+        name: "Sandwich Harbour, Namibia",
+        country: "Namibia",
+        lat: -23.3667,
+        lng: 14.4833,
+        precision: "area",
+        storyPlace: "Arrakis",
+        note: "Where dunes meet the ocean, in a vision",
+        source: DUNE_TWO,
       },
       {
         name: "Origo Studios, Budapest",
@@ -409,7 +476,7 @@ export const FILMS: Film[] = [
         lng: 19.157,
         precision: "approx",
         note: "Studio sets",
-        source: wiki("Dune:_Part_Two"),
+        source: DUNE_TWO,
       },
     ],
   },
@@ -434,8 +501,9 @@ export const FILMS: Film[] = [
         lat: 23.13,
         lng: 53.77,
         precision: "area",
+        storyPlace: "Arrakis",
         note: "Desert exteriors",
-        source: wiki("Dune:_Part_Three"),
+        source: THE_NATIONAL,
       },
       {
         name: "Al Ain, UAE",
@@ -452,8 +520,9 @@ export const FILMS: Film[] = [
         lat: 63.8025,
         lng: -16.64,
         precision: "approx",
-        note: "The planet Enfeil",
-        source: wiki("Dune:_Part_Three"),
+        storyPlace: "Enfeil",
+        note: "The opening battle, on a black sand beach",
+        source: MENTAL_FLOSS,
       },
       {
         name: "Kråkenes, Norway",
@@ -461,8 +530,8 @@ export const FILMS: Film[] = [
         lat: 62.034,
         lng: 4.986,
         precision: "approx",
-        note: "Caladan",
-        source: wiki("Dune:_Part_Three"),
+        storyPlace: "Caladan",
+        source: MENTAL_FLOSS,
       },
     ],
   },
