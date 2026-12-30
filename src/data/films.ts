@@ -6,26 +6,49 @@
 export type Precision = "exact" | "approx" | "area";
 
 export const DIRECTORS = {
-  villeneuve: { name: "Denis Villeneuve", color: "#1d4ed8" },
-  wes: { name: "Wes Anderson", color: "#ea580c" },
-  pta: { name: "Paul Thomas Anderson", color: "#86198f" },
+  villeneuve: { name: "Denis Villeneuve" },
+  wes: { name: "Wes Anderson" },
+  pta: { name: "Paul Thomas Anderson" },
+  nolan: { name: "Christopher Nolan" },
+  coen: { name: "Coen Brothers" },
 } as const;
 
 export type DirectorId = keyof typeof DIRECTORS;
 
+export const GENRES = [
+  "Action",
+  "Adventure",
+  "Animation",
+  "Comedy",
+  "Crime",
+  "Drama",
+  "Mystery",
+  "Romance",
+  "Science fiction",
+  "Thriller",
+  "War",
+  "Western",
+] as const;
+
+export type Genre = (typeof GENRES)[number];
+
 export type FilmingLocation = {
   name: string;
+  // Where it was filmed, not where the story is set.
+  country: string;
   lat: number;
   lng: number;
   precision: Precision;
   note?: string;
-  source: string;
+  // Missing when the location is from general knowledge and still needs a source.
+  source?: string;
 };
 
 export type Film = {
   title: string;
   year: number;
   director: DirectorId;
+  genres: Genre[];
   filmingLocations: FilmingLocation[];
 };
 
@@ -41,15 +64,30 @@ const OUTLOOK = "https://www.outlooktraveller.com/see/wesward-ho-of-real-life";
 const SLASHFILM =
   "https://slashfilm.com/1317216/where-wes-andersons-asteroid-city-filmed";
 const FILM_OBLIVION = "https://filmoblivion.com/tag/paul-thomas-anderson";
+const FILM_OBLIVION_NOLAN = "https://filmoblivion.com/tag/christopher-nolan/";
+const FILM_OBLIVION_COEN = "https://filmoblivion.com/tag/coen-brothers/";
+const FILM_OBLIVION_FARGO = "https://filmoblivion.com/tag/joel-coen/";
+const FILM_COMPANION =
+  "https://filmcompanion.in/features/the-ten-best-sets-in-christopher-nolan-films-tenet-inception-batman-begins";
+const FOCUS_FEATURES =
+  "https://www.focusfeatures.com/article/the_coen_brothers__from_blood_to_burn__and_back_again";
+const MOVIE_LOCATIONS_INTERSTELLAR =
+  "https://movie-locations.com/movies/i/Interstellar.php";
+const MOVIE_LOCATIONS_MILLERS =
+  "https://movie-locations.com/movies/m/Millers-Crossing.php";
+const MOVIE_LOCATIONS_BARTON =
+  "https://movie-locations.com/movies/b/Barton-Fink.php";
 
 export const FILMS: Film[] = [
   {
     title: "August 32nd on Earth",
     year: 1998,
     director: "villeneuve",
+    genres: ["Drama", "Romance"],
     filmingLocations: [
       {
         name: "Bonneville Salt Flats, Utah",
+        country: "United States",
         lat: 40.79,
         lng: -113.8,
         precision: "area",
@@ -61,9 +99,11 @@ export const FILMS: Film[] = [
     title: "Maelström",
     year: 2000,
     director: "villeneuve",
+    genres: ["Drama", "Romance"],
     filmingLocations: [
       {
         name: "Montreal, Quebec",
+        country: "Canada",
         lat: 45.5019,
         lng: -73.5674,
         precision: "area",
@@ -75,9 +115,11 @@ export const FILMS: Film[] = [
     title: "Polytechnique",
     year: 2009,
     director: "villeneuve",
+    genres: ["Drama", "Crime"],
     filmingLocations: [
       {
         name: "Montreal, Quebec",
+        country: "Canada",
         lat: 45.5019,
         lng: -73.5674,
         precision: "area",
@@ -89,9 +131,11 @@ export const FILMS: Film[] = [
     title: "Incendies",
     year: 2010,
     director: "villeneuve",
+    genres: ["Drama", "Mystery", "War"],
     filmingLocations: [
       {
         name: "Montreal, Quebec",
+        country: "Canada",
         lat: 45.5019,
         lng: -73.5674,
         precision: "area",
@@ -99,6 +143,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Amman, Jordan",
+        country: "Jordan",
         lat: 31.9539,
         lng: 35.9106,
         precision: "area",
@@ -111,9 +156,11 @@ export const FILMS: Film[] = [
     title: "Prisoners",
     year: 2013,
     director: "villeneuve",
+    genres: ["Crime", "Drama", "Thriller"],
     filmingLocations: [
       {
         name: "Conyers, Georgia",
+        country: "United States",
         lat: 33.6676,
         lng: -84.0177,
         precision: "area",
@@ -121,6 +168,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Atlanta, Georgia",
+        country: "United States",
         lat: 33.749,
         lng: -84.388,
         precision: "area",
@@ -128,6 +176,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Monroe, Georgia",
+        country: "United States",
         lat: 33.7948,
         lng: -83.7132,
         precision: "area",
@@ -135,6 +184,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Porterdale, Georgia",
+        country: "United States",
         lat: 33.5751,
         lng: -83.8938,
         precision: "area",
@@ -142,6 +192,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Lithonia, Georgia",
+        country: "United States",
         lat: 33.7123,
         lng: -84.1052,
         precision: "area",
@@ -149,6 +200,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Stone Mountain, Georgia",
+        country: "United States",
         lat: 33.8081,
         lng: -84.1702,
         precision: "area",
@@ -156,6 +208,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Tucker, Georgia",
+        country: "United States",
         lat: 33.8545,
         lng: -84.2171,
         precision: "area",
@@ -167,9 +220,11 @@ export const FILMS: Film[] = [
     title: "Enemy",
     year: 2013,
     director: "villeneuve",
+    genres: ["Mystery", "Thriller"],
     filmingLocations: [
       {
         name: "Toronto, Ontario",
+        country: "Canada",
         lat: 43.6532,
         lng: -79.3832,
         precision: "area",
@@ -181,9 +236,11 @@ export const FILMS: Film[] = [
     title: "Sicario",
     year: 2015,
     director: "villeneuve",
+    genres: ["Action", "Crime", "Thriller"],
     filmingLocations: [
       {
         name: "Albuquerque, New Mexico",
+        country: "United States",
         lat: 35.0844,
         lng: -106.6504,
         precision: "area",
@@ -191,6 +248,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Ciudad Nezahualcóyotl, Mexico",
+        country: "Mexico",
         lat: 19.4006,
         lng: -99.0148,
         precision: "area",
@@ -202,9 +260,11 @@ export const FILMS: Film[] = [
     title: "Arrival",
     year: 2016,
     director: "villeneuve",
+    genres: ["Drama", "Science fiction"],
     filmingLocations: [
       {
         name: "Saint-Fabien, Quebec",
+        country: "Canada",
         lat: 48.2936,
         lng: -68.8686,
         precision: "area",
@@ -213,6 +273,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Vaudreuil-Dorion, Quebec",
+        country: "Canada",
         lat: 45.4,
         lng: -74.0333,
         precision: "area",
@@ -221,6 +282,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Université de Montréal",
+        country: "Canada",
         lat: 45.5048,
         lng: -73.6132,
         precision: "approx",
@@ -233,9 +295,11 @@ export const FILMS: Film[] = [
     title: "Blade Runner 2049",
     year: 2017,
     director: "villeneuve",
+    genres: ["Science fiction", "Mystery"],
     filmingLocations: [
       {
         name: "Exchange Palace, Budapest",
+        country: "Hungary",
         lat: 47.5038,
         lng: 19.0497,
         precision: "approx",
@@ -244,6 +308,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Korda Studios, Etyek, Hungary",
+        country: "Hungary",
         lat: 47.4469,
         lng: 18.7517,
         precision: "area",
@@ -256,9 +321,11 @@ export const FILMS: Film[] = [
     title: "Dune",
     year: 2021,
     director: "villeneuve",
+    genres: ["Science fiction", "Adventure"],
     filmingLocations: [
       {
         name: "Wadi Rum, Jordan",
+        country: "Jordan",
         lat: 29.5765,
         lng: 35.4199,
         precision: "approx",
@@ -267,6 +334,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Liwa Oasis, UAE",
+        country: "United Arab Emirates",
         lat: 23.13,
         lng: 53.77,
         precision: "area",
@@ -275,6 +343,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Stadlandet, Norway",
+        country: "Norway",
         lat: 62.15,
         lng: 5.2,
         precision: "area",
@@ -283,6 +352,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Origo Studios, Budapest",
+        country: "Hungary",
         lat: 47.5795,
         lng: 19.157,
         precision: "approx",
@@ -295,9 +365,11 @@ export const FILMS: Film[] = [
     title: "Dune: Part Two",
     year: 2024,
     director: "villeneuve",
+    genres: ["Science fiction", "Adventure"],
     filmingLocations: [
       {
         name: "Brion tomb, Altivole, Italy",
+        country: "Italy",
         lat: 45.752,
         lng: 11.913,
         precision: "approx",
@@ -306,6 +378,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Wadi Rum, Jordan",
+        country: "Jordan",
         lat: 29.5765,
         lng: 35.4199,
         precision: "approx",
@@ -314,6 +387,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Liwa Oasis, UAE",
+        country: "United Arab Emirates",
         lat: 23.13,
         lng: 53.77,
         precision: "area",
@@ -322,6 +396,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Fiume Road Graveyard, Budapest",
+        country: "Hungary",
         lat: 47.495,
         lng: 19.09,
         precision: "approx",
@@ -329,6 +404,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Origo Studios, Budapest",
+        country: "Hungary",
         lat: 47.5795,
         lng: 19.157,
         precision: "approx",
@@ -341,9 +417,11 @@ export const FILMS: Film[] = [
     title: "Dune: Part Three",
     year: 2026,
     director: "villeneuve",
+    genres: ["Science fiction", "Adventure"],
     filmingLocations: [
       {
         name: "Budapest, Hungary",
+        country: "Hungary",
         lat: 47.4979,
         lng: 19.0402,
         precision: "area",
@@ -352,6 +430,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Liwa Oasis, UAE",
+        country: "United Arab Emirates",
         lat: 23.13,
         lng: 53.77,
         precision: "area",
@@ -360,6 +439,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Al Ain, UAE",
+        country: "United Arab Emirates",
         lat: 24.2075,
         lng: 55.7447,
         precision: "area",
@@ -368,6 +448,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Ingólfshöfði, Iceland",
+        country: "Iceland",
         lat: 63.8025,
         lng: -16.64,
         precision: "approx",
@@ -376,6 +457,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Kråkenes, Norway",
+        country: "Norway",
         lat: 62.034,
         lng: 4.986,
         precision: "approx",
@@ -388,9 +470,11 @@ export const FILMS: Film[] = [
     title: "Bottle Rocket",
     year: 1996,
     director: "wes",
+    genres: ["Comedy", "Crime"],
     filmingLocations: [
       {
         name: "St. Mark's School, Dallas",
+        country: "United States",
         lat: 32.891,
         lng: -96.801,
         precision: "approx",
@@ -399,6 +483,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Gillin Residence, Dallas",
+        country: "United States",
         lat: 32.866,
         lng: -96.83,
         precision: "approx",
@@ -411,9 +496,11 @@ export const FILMS: Film[] = [
     title: "Rushmore",
     year: 1998,
     director: "wes",
+    genres: ["Comedy", "Drama"],
     filmingLocations: [
       {
         name: "St. John's School, Houston",
+        country: "United States",
         lat: 29.7434,
         lng: -95.4265,
         precision: "approx",
@@ -426,9 +513,11 @@ export const FILMS: Film[] = [
     title: "The Royal Tenenbaums",
     year: 2001,
     director: "wes",
+    genres: ["Comedy", "Drama"],
     filmingLocations: [
       {
         name: "Charles H. Tuttle Mansion, Harlem",
+        country: "United States",
         lat: 40.8246,
         lng: -73.9473,
         precision: "approx",
@@ -437,6 +526,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "City Island, Bronx",
+        country: "United States",
         lat: 40.8468,
         lng: -73.7874,
         precision: "area",
@@ -449,9 +539,11 @@ export const FILMS: Film[] = [
     title: "The Life Aquatic with Steve Zissou",
     year: 2004,
     director: "wes",
+    genres: ["Comedy", "Adventure"],
     filmingLocations: [
       {
         name: "Cinecittà, Rome",
+        country: "Italy",
         lat: 41.85,
         lng: 12.577,
         precision: "approx",
@@ -460,6 +552,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Ponza, Italy",
+        country: "Italy",
         lat: 40.899,
         lng: 12.957,
         precision: "area",
@@ -467,6 +560,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Torre Astura, Italy",
+        country: "Italy",
         lat: 41.4083,
         lng: 12.765,
         precision: "approx",
@@ -478,9 +572,11 @@ export const FILMS: Film[] = [
     title: "The Darjeeling Limited",
     year: 2007,
     director: "wes",
+    genres: ["Comedy", "Drama"],
     filmingLocations: [
       {
         name: "Jodhpur, India",
+        country: "India",
         lat: 26.2389,
         lng: 73.0243,
         precision: "area",
@@ -488,6 +584,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Udaipur, India",
+        country: "India",
         lat: 24.5854,
         lng: 73.7125,
         precision: "area",
@@ -495,6 +592,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Osian, India",
+        country: "India",
         lat: 26.7247,
         lng: 72.907,
         precision: "area",
@@ -502,6 +600,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Narlai, India",
+        country: "India",
         lat: 25.32,
         lng: 73.53,
         precision: "area",
@@ -513,9 +612,11 @@ export const FILMS: Film[] = [
     title: "Fantastic Mr. Fox",
     year: 2009,
     director: "wes",
+    genres: ["Animation", "Comedy"],
     filmingLocations: [
       {
         name: "3 Mills Studios, London",
+        country: "United Kingdom",
         lat: 51.527,
         lng: -0.0075,
         precision: "approx",
@@ -528,9 +629,11 @@ export const FILMS: Film[] = [
     title: "Moonrise Kingdom",
     year: 2012,
     director: "wes",
+    genres: ["Comedy", "Romance"],
     filmingLocations: [
       {
         name: "Conanicut Island Light, Rhode Island",
+        country: "United States",
         lat: 41.5733,
         lng: -71.3717,
         precision: "approx",
@@ -539,6 +642,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Middletown, Rhode Island",
+        country: "United States",
         lat: 41.5168,
         lng: -71.31,
         precision: "area",
@@ -547,6 +651,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Camp Yawgoog, Rhode Island",
+        country: "United States",
         lat: 41.515,
         lng: -71.79,
         precision: "approx",
@@ -555,6 +660,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Fort Wetherill State Park, Rhode Island",
+        country: "United States",
         lat: 41.4787,
         lng: -71.3597,
         precision: "approx",
@@ -566,9 +672,11 @@ export const FILMS: Film[] = [
     title: "The Grand Budapest Hotel",
     year: 2014,
     director: "wes",
+    genres: ["Comedy", "Crime"],
     filmingLocations: [
       {
         name: "Görlitzer Warenhaus, Görlitz",
+        country: "Germany",
         lat: 51.1517,
         lng: 14.987,
         precision: "approx",
@@ -577,6 +685,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Stadthalle, Görlitz",
+        country: "Germany",
         lat: 51.1483,
         lng: 14.996,
         precision: "approx",
@@ -585,6 +694,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Pfunds Molkerei, Dresden",
+        country: "Germany",
         lat: 51.0648,
         lng: 13.7594,
         precision: "approx",
@@ -593,6 +703,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Zwinger, Dresden",
+        country: "Germany",
         lat: 51.0531,
         lng: 13.7337,
         precision: "approx",
@@ -605,9 +716,11 @@ export const FILMS: Film[] = [
     title: "Isle of Dogs",
     year: 2018,
     director: "wes",
+    genres: ["Animation", "Adventure"],
     filmingLocations: [
       {
         name: "3 Mills Studios, London",
+        country: "United Kingdom",
         lat: 51.527,
         lng: -0.0075,
         precision: "approx",
@@ -620,9 +733,11 @@ export const FILMS: Film[] = [
     title: "The French Dispatch",
     year: 2021,
     director: "wes",
+    genres: ["Comedy", "Drama"],
     filmingLocations: [
       {
         name: "Angoulême, France",
+        country: "France",
         lat: 45.6484,
         lng: 0.1562,
         precision: "area",
@@ -635,9 +750,11 @@ export const FILMS: Film[] = [
     title: "Asteroid City",
     year: 2023,
     director: "wes",
+    genres: ["Comedy", "Drama"],
     filmingLocations: [
       {
         name: "Chinchón, Spain",
+        country: "Spain",
         lat: 40.1403,
         lng: -3.4226,
         precision: "area",
@@ -650,9 +767,11 @@ export const FILMS: Film[] = [
     title: "The Phoenician Scheme",
     year: 2025,
     director: "wes",
+    genres: ["Comedy", "Crime"],
     filmingLocations: [
       {
         name: "Studio Babelsberg, Potsdam",
+        country: "Germany",
         lat: 52.3865,
         lng: 13.1197,
         precision: "approx",
@@ -665,9 +784,11 @@ export const FILMS: Film[] = [
     title: "Hard Eight",
     year: 1996,
     director: "pta",
+    genres: ["Crime", "Drama"],
     filmingLocations: [
       {
         name: "Jack's Cafe, Sparks, Nevada",
+        country: "United States",
         lat: 39.5345,
         lng: -119.754,
         precision: "approx",
@@ -676,6 +797,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "222 N Sierra St, Reno",
+        country: "United States",
         lat: 39.5275,
         lng: -119.815,
         precision: "approx",
@@ -688,9 +810,11 @@ export const FILMS: Film[] = [
     title: "Boogie Nights",
     year: 1997,
     director: "pta",
+    genres: ["Drama"],
     filmingLocations: [
       {
         name: "Reseda Theater, Los Angeles",
+        country: "United States",
         lat: 34.2012,
         lng: -118.5369,
         precision: "approx",
@@ -699,6 +823,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "18419 Sherman Way, Reseda",
+        country: "United States",
         lat: 34.2012,
         lng: -118.5364,
         precision: "approx",
@@ -707,6 +832,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "18231 Sherman Way, Reseda",
+        country: "United States",
         lat: 34.2012,
         lng: -118.5325,
         precision: "approx",
@@ -715,6 +841,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "12036 Ventura Blvd, Studio City",
+        country: "United States",
         lat: 34.1437,
         lng: -118.3965,
         precision: "approx",
@@ -727,9 +854,11 @@ export const FILMS: Film[] = [
     title: "Magnolia",
     year: 1999,
     director: "pta",
+    genres: ["Drama"],
     filmingLocations: [
       {
         name: "Foxfire Room, Valley Village",
+        country: "United States",
         lat: 34.1649,
         lng: -118.405,
         precision: "approx",
@@ -738,6 +867,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Sherman Way and Reseda Blvd, Reseda",
+        country: "United States",
         lat: 34.2012,
         lng: -118.5361,
         precision: "approx",
@@ -746,6 +876,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Bryson Apartments, Los Angeles",
+        country: "United States",
         lat: 34.0605,
         lng: -118.2803,
         precision: "approx",
@@ -754,6 +885,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Big Bear Lake, California",
+        country: "United States",
         lat: 34.2439,
         lng: -116.9114,
         precision: "area",
@@ -766,9 +898,11 @@ export const FILMS: Film[] = [
     title: "Punch-Drunk Love",
     year: 2002,
     director: "pta",
+    genres: ["Comedy", "Romance"],
     filmingLocations: [
       {
         name: "10101 Canoga Ave, Chatsworth",
+        country: "United States",
         lat: 34.2545,
         lng: -118.5977,
         precision: "approx",
@@ -777,6 +911,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Royal Hawaiian Hotel, Honolulu",
+        country: "United States",
         lat: 21.2772,
         lng: -157.829,
         precision: "approx",
@@ -785,6 +920,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Kahala Hotel, Honolulu",
+        country: "United States",
         lat: 21.2715,
         lng: -157.7735,
         precision: "approx",
@@ -793,6 +929,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "390 W Foothill Blvd, Pomona",
+        country: "United States",
         lat: 34.1,
         lng: -117.755,
         precision: "approx",
@@ -805,9 +942,11 @@ export const FILMS: Film[] = [
     title: "There Will Be Blood",
     year: 2007,
     director: "pta",
+    genres: ["Drama"],
     filmingLocations: [
       {
         name: "Marfa, Texas",
+        country: "United States",
         lat: 30.3095,
         lng: -104.0206,
         precision: "area",
@@ -816,6 +955,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Greystone Mansion, Beverly Hills",
+        country: "United States",
         lat: 34.0921,
         lng: -118.4017,
         precision: "approx",
@@ -824,6 +964,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Thornewood Castle, Lakewood, Washington",
+        country: "United States",
         lat: 47.1475,
         lng: -122.553,
         precision: "approx",
@@ -836,9 +977,11 @@ export const FILMS: Film[] = [
     title: "The Master",
     year: 2012,
     director: "pta",
+    genres: ["Drama"],
     filmingLocations: [
       {
         name: "USS Hornet, Alameda",
+        country: "United States",
         lat: 37.7727,
         lng: -122.3025,
         precision: "approx",
@@ -847,6 +990,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "USS Potomac, Oakland",
+        country: "United States",
         lat: 37.795,
         lng: -122.28,
         precision: "approx",
@@ -855,6 +999,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Alden Park, Mare Island, Vallejo",
+        country: "United States",
         lat: 38.0977,
         lng: -122.2709,
         precision: "exact",
@@ -863,6 +1008,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Papa'iloa Beach, Oahu",
+        country: "United States",
         lat: 21.6187,
         lng: -158.0855,
         precision: "approx",
@@ -871,6 +1017,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "433 S Spring St, Los Angeles",
+        country: "United States",
         lat: 34.0485,
         lng: -118.2496,
         precision: "approx",
@@ -879,6 +1026,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Los Angeles Theatre",
+        country: "United States",
         lat: 34.0467,
         lng: -118.2526,
         precision: "approx",
@@ -887,6 +1035,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Hillside School, Berkeley",
+        country: "United States",
         lat: 37.8797,
         lng: -122.26,
         precision: "approx",
@@ -898,9 +1047,11 @@ export const FILMS: Film[] = [
     title: "Inherent Vice",
     year: 2014,
     director: "pta",
+    genres: ["Comedy", "Crime", "Mystery"],
     filmingLocations: [
       {
         name: "El Porto, Manhattan Beach",
+        country: "United States",
         lat: 33.902,
         lng: -118.4213,
         precision: "area",
@@ -909,6 +1060,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Rainbow Harbor, Long Beach",
+        country: "United States",
         lat: 33.7625,
         lng: -118.1925,
         precision: "approx",
@@ -917,6 +1069,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Chowder Barge, Wilmington",
+        country: "United States",
         lat: 33.77,
         lng: -118.246,
         precision: "approx",
@@ -924,6 +1077,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "406 W 2nd St, Pomona",
+        country: "United States",
         lat: 34.0585,
         lng: -117.756,
         precision: "approx",
@@ -936,9 +1090,11 @@ export const FILMS: Film[] = [
     title: "Phantom Thread",
     year: 2017,
     director: "pta",
+    genres: ["Drama", "Romance"],
     filmingLocations: [
       {
         name: "Fitzroy Square, London",
+        country: "United Kingdom",
         lat: 51.5232,
         lng: -0.1402,
         precision: "approx",
@@ -946,6 +1102,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Blackpool Tower Ballroom",
+        country: "United Kingdom",
         lat: 53.8159,
         lng: -3.0553,
         precision: "approx",
@@ -954,6 +1111,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Owlpen Manor, Gloucestershire",
+        country: "United Kingdom",
         lat: 51.6836,
         lng: -2.29,
         precision: "approx",
@@ -961,6 +1119,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Lythe, North Yorkshire",
+        country: "United Kingdom",
         lat: 54.5069,
         lng: -0.687,
         precision: "area",
@@ -968,6 +1127,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Robin Hood's Bay, North Yorkshire",
+        country: "United Kingdom",
         lat: 54.434,
         lng: -0.535,
         precision: "area",
@@ -975,6 +1135,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Staithes, North Yorkshire",
+        country: "United Kingdom",
         lat: 54.5583,
         lng: -0.7906,
         precision: "area",
@@ -982,6 +1143,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Grandhotel Giessbach, Switzerland",
+        country: "Switzerland",
         lat: 46.7349,
         lng: 8.0235,
         precision: "approx",
@@ -993,9 +1155,11 @@ export const FILMS: Film[] = [
     title: "Licorice Pizza",
     year: 2021,
     director: "pta",
+    genres: ["Comedy", "Romance"],
     filmingLocations: [
       {
         name: "Portola Middle School, Tarzana",
+        country: "United States",
         lat: 34.1745,
         lng: -118.542,
         precision: "approx",
@@ -1004,6 +1168,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Van Nuys Golf Course",
+        country: "United States",
         lat: 34.1896,
         lng: -118.493,
         precision: "approx",
@@ -1012,6 +1177,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Magnolia Blvd ballfield, Sherman Oaks",
+        country: "United States",
         lat: 34.1645,
         lng: -118.4437,
         precision: "exact",
@@ -1020,6 +1186,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "21758 Devonshire St, Chatsworth",
+        country: "United States",
         lat: 34.2572,
         lng: -118.6015,
         precision: "approx",
@@ -1028,6 +1195,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Hollywood Palladium",
+        country: "United States",
         lat: 34.0981,
         lng: -118.3243,
         precision: "approx",
@@ -1036,6 +1204,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "El Portal Theatre, North Hollywood",
+        country: "United States",
         lat: 34.1667,
         lng: -118.3767,
         precision: "approx",
@@ -1047,9 +1216,11 @@ export const FILMS: Film[] = [
     title: "One Battle After Another",
     year: 2025,
     director: "pta",
+    genres: ["Action", "Thriller"],
     filmingLocations: [
       {
         name: "Otay Mesa overpass, San Diego",
+        country: "United States",
         lat: 32.5529,
         lng: -116.927,
         precision: "exact",
@@ -1058,6 +1229,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "561 J St, Sacramento",
+        country: "United States",
         lat: 38.5817,
         lng: -121.4985,
         precision: "approx",
@@ -1066,6 +1238,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Tower Bridge, Sacramento",
+        country: "United States",
         lat: 38.5805,
         lng: -121.5083,
         precision: "approx",
@@ -1074,6 +1247,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Eureka High School, California",
+        country: "United States",
         lat: 40.792,
         lng: -124.159,
         precision: "approx",
@@ -1081,6 +1255,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "Borrego Springs, California",
+        country: "United States",
         lat: 33.2559,
         lng: -116.375,
         precision: "area",
@@ -1088,6 +1263,7 @@ export const FILMS: Film[] = [
       },
       {
         name: "El Paso, Texas",
+        country: "United States",
         lat: 31.7587,
         lng: -106.4869,
         precision: "area",
@@ -1095,10 +1271,1327 @@ export const FILMS: Film[] = [
       },
       {
         name: "La Purísima Mission, California",
+        country: "United States",
         lat: 34.6705,
         lng: -120.421,
         precision: "approx",
         source: wiki("One_Battle_After_Another"),
+      },
+    ],
+  },
+  {
+    title: "Following",
+    year: 1998,
+    director: "nolan",
+    genres: ["Crime", "Thriller"],
+    filmingLocations: [
+      {
+        name: "London, England",
+        country: "United Kingdom",
+        lat: 51.5072,
+        lng: -0.1276,
+        precision: "area",
+        source: FILM_COMPANION,
+      },
+    ],
+  },
+  {
+    title: "Memento",
+    year: 2000,
+    director: "nolan",
+    genres: ["Mystery", "Thriller"],
+    filmingLocations: [
+      {
+        name: "24721 S Main St, Carson",
+        country: "United States",
+        lat: 33.803,
+        lng: -118.2757,
+        precision: "approx",
+        note: "The oil refinery in the opening and closing scenes",
+        source: FILM_OBLIVION_NOLAN,
+      },
+      {
+        name: "7254 Foothill Blvd, Tujunga",
+        country: "United States",
+        lat: 34.248,
+        lng: -118.283,
+        precision: "approx",
+        note: "The Discount Inn",
+        source: FILM_OBLIVION_NOLAN,
+      },
+      {
+        name: "9111 Sepulveda Blvd, North Hills",
+        country: "United States",
+        lat: 34.235,
+        lng: -118.4675,
+        precision: "approx",
+        note: "The motel where Leonard ambushes Dodd",
+        source: FILM_OBLIVION_NOLAN,
+      },
+      {
+        name: "916 S San Fernando Blvd, Burbank",
+        country: "United States",
+        lat: 34.172,
+        lng: -118.301,
+        precision: "approx",
+        note: "Ferdy's Bar",
+        source: FILM_OBLIVION_NOLAN,
+      },
+    ],
+  },
+  {
+    title: "Insomnia",
+    year: 2002,
+    director: "nolan",
+    genres: ["Crime", "Thriller"],
+    filmingLocations: [
+      {
+        name: "Squamish, British Columbia",
+        country: "Canada",
+        lat: 49.7016,
+        lng: -123.1558,
+        precision: "area",
+      },
+    ],
+  },
+  {
+    title: "Batman Begins",
+    year: 2005,
+    director: "nolan",
+    genres: ["Action", "Crime"],
+    filmingLocations: [
+      {
+        name: "Vatnajökull glacier, Iceland",
+        country: "Iceland",
+        lat: 64.0,
+        lng: -16.87,
+        precision: "area",
+        note: "Bhutan, and Ra's al Ghul's temple",
+        source: wiki("Batman_Begins"),
+      },
+      {
+        name: "Cardington hangars, Bedfordshire",
+        country: "United Kingdom",
+        lat: 52.107,
+        lng: -0.422,
+        precision: "approx",
+        note: "The Narrows",
+        source: wiki("Batman_Begins"),
+      },
+      {
+        name: "Mentmore Towers, Buckinghamshire",
+        country: "United Kingdom",
+        lat: 51.8697,
+        lng: -0.6806,
+        precision: "approx",
+        note: "Wayne Manor",
+        source: wiki("Batman_Begins"),
+      },
+      {
+        name: "Mill Hill, London",
+        country: "United Kingdom",
+        lat: 51.6172,
+        lng: -0.219,
+        precision: "approx",
+        note: "Outside of Arkham Asylum",
+        source: wiki("Batman_Begins"),
+      },
+      {
+        name: "St Pancras station, London",
+        country: "United Kingdom",
+        lat: 51.5302,
+        lng: -0.1257,
+        precision: "approx",
+        note: "Inside Arkham Asylum",
+        source: wiki("Batman_Begins"),
+      },
+      {
+        name: "Senate House, London",
+        country: "United Kingdom",
+        lat: 51.5211,
+        lng: -0.1288,
+        precision: "approx",
+        note: "The courtroom",
+        source: wiki("Batman_Begins"),
+      },
+      {
+        name: "Lower Wacker Drive, Chicago",
+        country: "United States",
+        lat: 41.8866,
+        lng: -87.6266,
+        precision: "approx",
+        note: "The Tumbler chase",
+        source: wiki("Batman_Begins"),
+      },
+    ],
+  },
+  {
+    title: "The Prestige",
+    year: 2006,
+    director: "nolan",
+    genres: ["Drama", "Mystery"],
+    filmingLocations: [
+      {
+        name: "Downtown Los Angeles theaters",
+        country: "United States",
+        lat: 34.046,
+        lng: -118.253,
+        precision: "area",
+        note: "Victorian London's theaters",
+      },
+    ],
+  },
+  {
+    title: "The Dark Knight",
+    year: 2008,
+    director: "nolan",
+    genres: ["Action", "Crime"],
+    filmingLocations: [
+      {
+        name: "Old Chicago Main Post Office",
+        country: "United States",
+        lat: 41.8763,
+        lng: -87.639,
+        precision: "approx",
+        note: "The opening bank heist",
+        source: wiki("The_Dark_Knight"),
+      },
+      {
+        name: "LaSalle Street, Chicago",
+        country: "United States",
+        lat: 41.879,
+        lng: -87.6322,
+        precision: "approx",
+        note: "The truck flip",
+        source: wiki("The_Dark_Knight"),
+      },
+      {
+        name: "Navy Pier, Chicago",
+        country: "United States",
+        lat: 41.8917,
+        lng: -87.6043,
+        precision: "approx",
+        note: "The ferry scene",
+        source: wiki("The_Dark_Knight"),
+      },
+      {
+        name: "330 North Wabash, Chicago",
+        country: "United States",
+        lat: 41.8886,
+        lng: -87.6274,
+        precision: "approx",
+        note: "Offices of Dent, the mayor and the commissioner",
+        source: wiki("The_Dark_Knight"),
+      },
+      {
+        name: "Former Brach's factory, Chicago",
+        country: "United States",
+        lat: 41.8885,
+        lng: -87.7455,
+        precision: "approx",
+        note: "The hospital explosion",
+        source: wiki("The_Dark_Knight"),
+      },
+      {
+        name: "Battersea Power Station, London",
+        country: "United Kingdom",
+        lat: 51.482,
+        lng: -0.1446,
+        precision: "approx",
+        note: "Where Rachel is held hostage",
+        source: wiki("The_Dark_Knight"),
+      },
+      {
+        name: "Cardington hangars, Bedfordshire",
+        country: "United Kingdom",
+        lat: 52.107,
+        lng: -0.422,
+        precision: "approx",
+        note: "The Bat Bunker",
+        source: wiki("The_Dark_Knight"),
+      },
+      {
+        name: "International Finance Centre, Hong Kong",
+        country: "Hong Kong",
+        lat: 22.285,
+        lng: 114.159,
+        precision: "approx",
+        source: wiki("The_Dark_Knight"),
+      },
+    ],
+  },
+  {
+    title: "Inception",
+    year: 2010,
+    director: "nolan",
+    genres: ["Action", "Science fiction"],
+    filmingLocations: [
+      {
+        name: "Tokyo, Japan",
+        country: "Japan",
+        lat: 35.6762,
+        lng: 139.6503,
+        precision: "area",
+        note: "The helicopter flight where Saito hires Cobb",
+        source: wiki("Inception"),
+      },
+      {
+        name: "Cardington hangars, Bedfordshire",
+        country: "United Kingdom",
+        lat: 52.107,
+        lng: -0.422,
+        precision: "approx",
+        note: "The rotating hotel corridor",
+        source: wiki("Inception"),
+      },
+      {
+        name: "University College London",
+        country: "United Kingdom",
+        lat: 51.5246,
+        lng: -0.134,
+        precision: "approx",
+        note: "The Paris architecture college",
+        source: wiki("Inception"),
+      },
+      {
+        name: "Pont de Bir-Hakeim, Paris",
+        country: "France",
+        lat: 48.8557,
+        lng: 2.2876,
+        precision: "approx",
+        note: "Ariadne's mirror bridge",
+        source: wiki("Inception"),
+      },
+      {
+        name: "Tangier, Morocco",
+        country: "Morocco",
+        lat: 35.7595,
+        lng: -5.834,
+        precision: "area",
+        note: "Mombasa",
+        source: wiki("Inception"),
+      },
+      {
+        name: "Schuyler Heim Bridge, Los Angeles",
+        country: "United States",
+        lat: 33.766,
+        lng: -118.2397,
+        precision: "approx",
+        note: "The van's fall",
+        source: wiki("Inception"),
+      },
+      {
+        name: "Fortress Mountain, Alberta",
+        country: "Canada",
+        lat: 50.823,
+        lng: -115.197,
+        precision: "approx",
+        note: "The alpine fortress",
+        source: wiki("Inception"),
+      },
+    ],
+  },
+  {
+    title: "The Dark Knight Rises",
+    year: 2012,
+    director: "nolan",
+    genres: ["Action", "Crime"],
+    filmingLocations: [
+      {
+        name: "Mehrangarh Fort, Jodhpur",
+        country: "India",
+        lat: 26.298,
+        lng: 73.0187,
+        precision: "approx",
+        note: "Above Bane's prison",
+        source: wiki("The_Dark_Knight_Rises"),
+      },
+      {
+        name: "Cardington hangars, Bedfordshire",
+        country: "United Kingdom",
+        lat: 52.107,
+        lng: -0.422,
+        precision: "approx",
+        note: "Inside Bane's prison",
+        source: wiki("The_Dark_Knight_Rises"),
+      },
+      {
+        name: "Heinz Field, Pittsburgh",
+        country: "United States",
+        lat: 40.4468,
+        lng: -80.0158,
+        precision: "approx",
+        note: "The football game",
+        source: wiki("The_Dark_Knight_Rises"),
+      },
+      {
+        name: "Newark City Hall, New Jersey",
+        country: "United States",
+        lat: 40.7317,
+        lng: -74.1742,
+        precision: "approx",
+        source: wiki("The_Dark_Knight_Rises"),
+      },
+      {
+        name: "Wollaton Hall, Nottingham",
+        country: "United Kingdom",
+        lat: 52.948,
+        lng: -1.2096,
+        precision: "approx",
+        source: wiki("The_Dark_Knight_Rises"),
+      },
+      {
+        name: "Feshiebridge, Scotland",
+        country: "United Kingdom",
+        lat: 57.103,
+        lng: -3.892,
+        precision: "area",
+        note: "Skydiving stunt",
+        source: wiki("The_Dark_Knight_Rises"),
+      },
+      {
+        name: "Henrhyd Falls, Wales",
+        country: "United Kingdom",
+        lat: 51.7945,
+        lng: -3.664,
+        precision: "approx",
+        note: "The waterfall at the end",
+        source: wiki("The_Dark_Knight_Rises"),
+      },
+      {
+        name: "Mellon Institute, Pittsburgh",
+        country: "United States",
+        lat: 40.4461,
+        lng: -79.951,
+        precision: "approx",
+        note: "Bane and Batman's fight at City Hall",
+        source: FILM_OBLIVION_NOLAN,
+      },
+      {
+        name: "23 Wall St, New York",
+        country: "United States",
+        lat: 40.7069,
+        lng: -74.0105,
+        precision: "approx",
+        note: "The stock exchange robbery",
+        source: FILM_OBLIVION_NOLAN,
+      },
+      {
+        name: "Union Station, Los Angeles",
+        country: "United States",
+        lat: 34.0562,
+        lng: -118.2365,
+        precision: "approx",
+        note: "Scarecrow's court",
+        source: FILM_OBLIVION_NOLAN,
+      },
+    ],
+  },
+  {
+    title: "Interstellar",
+    year: 2014,
+    director: "nolan",
+    genres: ["Drama", "Science fiction"],
+    filmingLocations: [
+      {
+        name: "Longview, Alberta",
+        country: "Canada",
+        lat: 50.5333,
+        lng: -114.2333,
+        precision: "area",
+        note: "The parent-teacher meeting",
+        source: MOVIE_LOCATIONS_INTERSTELLAR,
+      },
+      {
+        name: "Svínafellsjökull, Iceland",
+        country: "Iceland",
+        lat: 64.008,
+        lng: -16.875,
+        precision: "approx",
+        note: "The ice planet",
+        source: MOVIE_LOCATIONS_INTERSTELLAR,
+      },
+      {
+        name: "Eldhraun lava field, Iceland",
+        country: "Iceland",
+        lat: 63.68,
+        lng: -18.25,
+        precision: "area",
+        source: MOVIE_LOCATIONS_INTERSTELLAR,
+      },
+      {
+        name: "Westin Bonaventure, Los Angeles",
+        country: "United States",
+        lat: 34.0528,
+        lng: -118.2559,
+        precision: "approx",
+        source: MOVIE_LOCATIONS_INTERSTELLAR,
+      },
+    ],
+  },
+  {
+    title: "Dunkirk",
+    year: 2017,
+    director: "nolan",
+    genres: ["War", "Drama"],
+    filmingLocations: [
+      {
+        name: "Dunkirk, France",
+        country: "France",
+        lat: 51.053,
+        lng: 2.364,
+        precision: "approx",
+        note: "The beach and the mole",
+        source: wiki("Dunkirk_(2017_film)"),
+      },
+      {
+        name: "Malo-les-Bains, France",
+        country: "France",
+        lat: 51.048,
+        lng: 2.4,
+        precision: "area",
+        note: "Street scenes",
+        source: wiki("Dunkirk_(2017_film)"),
+      },
+      {
+        name: "Urk, Netherlands",
+        country: "Netherlands",
+        lat: 52.6625,
+        lng: 5.6014,
+        precision: "area",
+        source: wiki("Dunkirk_(2017_film)"),
+      },
+      {
+        name: "IJsselmeer, Netherlands",
+        country: "Netherlands",
+        lat: 52.8,
+        lng: 5.4,
+        precision: "area",
+        note: "The Moonstone at sea",
+        source: wiki("Dunkirk_(2017_film)"),
+      },
+      {
+        name: "Weymouth harbour, England",
+        country: "United Kingdom",
+        lat: 50.608,
+        lng: -2.454,
+        precision: "approx",
+        note: "Early scenes",
+        source: wiki("Dunkirk_(2017_film)"),
+      },
+      {
+        name: "Swanage station, England",
+        country: "United Kingdom",
+        lat: 50.61,
+        lng: -1.9606,
+        precision: "approx",
+        note: "Final scenes",
+        source: wiki("Dunkirk_(2017_film)"),
+      },
+      {
+        name: "Point Vicente, California",
+        country: "United States",
+        lat: 33.7419,
+        lng: -118.4106,
+        precision: "approx",
+        note: "Cockpit scenes",
+        source: wiki("Dunkirk_(2017_film)"),
+      },
+    ],
+  },
+  {
+    title: "Tenet",
+    year: 2020,
+    director: "nolan",
+    genres: ["Action", "Science fiction"],
+    filmingLocations: [
+      {
+        name: "Linnahall, Tallinn",
+        country: "Estonia",
+        lat: 59.4479,
+        lng: 24.753,
+        precision: "approx",
+        note: "The Kyiv opera house",
+        source: wiki("Tenet_(film)"),
+      },
+      {
+        name: "Kumu Art Museum, Tallinn",
+        country: "Estonia",
+        lat: 59.4363,
+        lng: 24.7964,
+        precision: "approx",
+        note: "The Oslo freeport",
+        source: wiki("Tenet_(film)"),
+      },
+      {
+        name: "Villa Cimbrone, Ravello, Italy",
+        country: "Italy",
+        lat: 40.6437,
+        lng: 14.612,
+        precision: "approx",
+        source: wiki("Tenet_(film)"),
+      },
+      {
+        name: "Oslo Opera House",
+        country: "Norway",
+        lat: 59.9075,
+        lng: 10.7531,
+        precision: "approx",
+        source: wiki("Tenet_(film)"),
+      },
+      {
+        name: "Nysted Wind Farm, Denmark",
+        country: "Denmark",
+        lat: 54.55,
+        lng: 11.714,
+        precision: "approx",
+        source: wiki("Tenet_(film)"),
+      },
+      {
+        name: "Gateway of India, Mumbai",
+        country: "India",
+        lat: 18.922,
+        lng: 72.8347,
+        precision: "approx",
+        source: wiki("Tenet_(film)"),
+      },
+      {
+        name: "Victorville Airport, California",
+        country: "United States",
+        lat: 34.5975,
+        lng: -117.383,
+        precision: "approx",
+        note: "Oslo airport",
+        source: wiki("Tenet_(film)"),
+      },
+      {
+        name: "Eagle Mountain, California",
+        country: "United States",
+        lat: 33.8575,
+        lng: -115.487,
+        precision: "approx",
+        source: wiki("Tenet_(film)"),
+      },
+      {
+        name: "National Liberal Club, London",
+        country: "United Kingdom",
+        lat: 51.5063,
+        lng: -0.1235,
+        precision: "approx",
+        source: wiki("Tenet_(film)"),
+      },
+    ],
+  },
+  {
+    title: "Oppenheimer",
+    year: 2023,
+    director: "nolan",
+    genres: ["Drama"],
+    filmingLocations: [
+      {
+        name: "Ghost Ranch, New Mexico",
+        country: "United States",
+        lat: 36.33,
+        lng: -106.474,
+        precision: "approx",
+        note: "The town of Los Alamos",
+        source: wiki("Oppenheimer_(film)"),
+      },
+      {
+        name: "Los Alamos, New Mexico",
+        country: "United States",
+        lat: 35.881,
+        lng: -106.2989,
+        precision: "area",
+        note: "Interiors, including Oppenheimer's real cabin",
+        source: wiki("Oppenheimer_(film)"),
+      },
+      {
+        name: "Santa Fe, New Mexico",
+        country: "United States",
+        lat: 35.687,
+        lng: -105.9378,
+        precision: "area",
+        note: "Washington, D.C.",
+        source: wiki("Oppenheimer_(film)"),
+      },
+      {
+        name: "Belen, New Mexico",
+        country: "United States",
+        lat: 34.6628,
+        lng: -106.7764,
+        precision: "area",
+        note: "The Trinity test",
+        source: wiki("Oppenheimer_(film)"),
+      },
+      {
+        name: "Old Post Office, Albuquerque",
+        country: "United States",
+        lat: 35.0838,
+        lng: -106.6495,
+        precision: "approx",
+        note: "A New York hotel",
+        source: wiki("Oppenheimer_(film)"),
+      },
+      {
+        name: "Institute for Advanced Study, Princeton",
+        country: "United States",
+        lat: 40.3316,
+        lng: -74.6676,
+        precision: "approx",
+        source: wiki("Oppenheimer_(film)"),
+      },
+      {
+        name: "UC Berkeley, California",
+        country: "United States",
+        lat: 37.8719,
+        lng: -122.2585,
+        precision: "approx",
+        source: wiki("Oppenheimer_(film)"),
+      },
+      {
+        name: "Kerckhoff Hall, UCLA",
+        country: "United States",
+        lat: 34.0705,
+        lng: -118.4435,
+        precision: "approx",
+        note: "Cambridge and Göttingen",
+        source: wiki("Oppenheimer_(film)"),
+      },
+      {
+        name: "Millennium Biltmore, Los Angeles",
+        country: "United States",
+        lat: 34.0499,
+        lng: -118.254,
+        precision: "approx",
+        note: "Several hotels",
+        source: wiki("Oppenheimer_(film)"),
+      },
+      {
+        name: "Alhambra, California",
+        country: "United States",
+        lat: 34.0953,
+        lng: -118.127,
+        precision: "area",
+        note: "The security hearing",
+        source: wiki("Oppenheimer_(film)"),
+      },
+    ],
+  },
+  {
+    title: "The Odyssey",
+    year: 2026,
+    director: "nolan",
+    genres: ["Adventure"],
+    filmingLocations: [
+      {
+        name: "Aït Benhaddou, Morocco",
+        country: "Morocco",
+        lat: 31.047,
+        lng: -7.129,
+        precision: "approx",
+        note: "Troy",
+        source: wiki("The_Odyssey_(2026_film)"),
+      },
+      {
+        name: "Voidokilia beach, Greece",
+        country: "Greece",
+        lat: 36.9635,
+        lng: 21.6625,
+        precision: "approx",
+        note: "The Cyclops",
+        source: wiki("The_Odyssey_(2026_film)"),
+      },
+      {
+        name: "Methoni Castle, Greece",
+        country: "Greece",
+        lat: 36.815,
+        lng: 21.704,
+        precision: "approx",
+        source: wiki("The_Odyssey_(2026_film)"),
+      },
+      {
+        name: "Acrocorinth, Greece",
+        country: "Greece",
+        lat: 37.8895,
+        lng: 22.869,
+        precision: "approx",
+        source: wiki("The_Odyssey_(2026_film)"),
+      },
+      {
+        name: "Favignana, Sicily",
+        country: "Italy",
+        lat: 37.93,
+        lng: 12.327,
+        precision: "area",
+        note: "Ithaca",
+        source: wiki("The_Odyssey_(2026_film)"),
+      },
+      {
+        name: "Lipari, Italy",
+        country: "Italy",
+        lat: 38.467,
+        lng: 14.954,
+        precision: "area",
+        note: "Aeolia",
+        source: wiki("The_Odyssey_(2026_film)"),
+      },
+      {
+        name: "Vulcano, Italy",
+        country: "Italy",
+        lat: 38.404,
+        lng: 14.962,
+        precision: "area",
+        note: "Aeolia",
+        source: wiki("The_Odyssey_(2026_film)"),
+      },
+      {
+        name: "Malta",
+        country: "Malta",
+        lat: 35.9,
+        lng: 14.4,
+        precision: "area",
+        note: "Calypso's cave",
+        source: wiki("The_Odyssey_(2026_film)"),
+      },
+      {
+        name: "Hjörleifshöfði, Iceland",
+        country: "Iceland",
+        lat: 63.419,
+        lng: -18.755,
+        precision: "approx",
+        note: "The underworld",
+        source: wiki("The_Odyssey_(2026_film)"),
+      },
+      {
+        name: "Buckie Harbour, Scotland",
+        country: "United Kingdom",
+        lat: 57.677,
+        lng: -2.965,
+        precision: "approx",
+        source: wiki("The_Odyssey_(2026_film)"),
+      },
+      {
+        name: "Findlater Castle, Scotland",
+        country: "United Kingdom",
+        lat: 57.6925,
+        lng: -2.771,
+        precision: "approx",
+        source: wiki("The_Odyssey_(2026_film)"),
+      },
+      {
+        name: "Culbin Forest, Scotland",
+        country: "United Kingdom",
+        lat: 57.633,
+        lng: -3.7,
+        precision: "area",
+        note: "The Laestrygonian giants",
+        source: wiki("The_Odyssey_(2026_film)"),
+      },
+      {
+        name: "White Dune, Dakhla, Western Sahara",
+        country: "Western Sahara",
+        lat: 23.85,
+        lng: -15.85,
+        precision: "area",
+        source: wiki("The_Odyssey_(2026_film)"),
+      },
+    ],
+  },
+  {
+    title: "Blood Simple",
+    year: 1984,
+    director: "coen",
+    genres: ["Crime", "Thriller"],
+    filmingLocations: [
+      {
+        name: "Austin, Texas",
+        country: "United States",
+        lat: 30.2672,
+        lng: -97.7431,
+        precision: "area",
+      },
+    ],
+  },
+  {
+    title: "Raising Arizona",
+    year: 1987,
+    director: "coen",
+    genres: ["Comedy", "Crime"],
+    filmingLocations: [
+      {
+        name: "2311 W Deer Valley Dr, Phoenix",
+        country: "United States",
+        lat: 33.6837,
+        lng: -112.1075,
+        precision: "approx",
+        note: "The convenience store robbery",
+        source: FILM_OBLIVION_COEN,
+      },
+      {
+        name: "Jokake Inn, Phoenix",
+        country: "United States",
+        lat: 33.5039,
+        lng: -111.9512,
+        precision: "exact",
+        note: "The Arizona family home",
+        source: FILM_OBLIVION_COEN,
+      },
+      {
+        name: "27400 N Alma School Pkwy, Scottsdale",
+        country: "United States",
+        lat: 33.743,
+        lng: -111.854,
+        precision: "approx",
+        note: "The fight with Leonard Smalls",
+        source: FILM_OBLIVION_COEN,
+      },
+    ],
+  },
+  {
+    title: "Miller's Crossing",
+    year: 1990,
+    director: "coen",
+    genres: ["Crime", "Drama"],
+    filmingLocations: [
+      {
+        name: "International House Hotel, New Orleans",
+        country: "United States",
+        lat: 29.952,
+        lng: -90.069,
+        precision: "approx",
+        source: MOVIE_LOCATIONS_MILLERS,
+      },
+      {
+        name: "7904 St Charles Ave, New Orleans",
+        country: "United States",
+        lat: 29.944,
+        lng: -90.133,
+        precision: "approx",
+        note: "The Barton Arms",
+        source: MOVIE_LOCATIONS_MILLERS,
+      },
+    ],
+  },
+  {
+    title: "Barton Fink",
+    year: 1991,
+    director: "coen",
+    genres: ["Comedy", "Drama"],
+    filmingLocations: [
+      {
+        name: "Wiltern Theater, Los Angeles",
+        country: "United States",
+        lat: 34.0614,
+        lng: -118.3086,
+        precision: "approx",
+        note: "The Hotel Earle lobby",
+        source: MOVIE_LOCATIONS_BARTON,
+      },
+      {
+        name: "Park Plaza Hotel, Los Angeles",
+        country: "United States",
+        lat: 34.0605,
+        lng: -118.279,
+        precision: "approx",
+        note: "The USO dance",
+        source: MOVIE_LOCATIONS_BARTON,
+      },
+      {
+        name: "Ambassador Hotel site, Los Angeles",
+        country: "United States",
+        lat: 34.0597,
+        lng: -118.2972,
+        precision: "approx",
+        note: "Capitol Pictures",
+        source: MOVIE_LOCATIONS_BARTON,
+      },
+    ],
+  },
+  {
+    title: "The Hudsucker Proxy",
+    year: 1994,
+    director: "coen",
+    genres: ["Comedy"],
+    filmingLocations: [
+      {
+        name: "Wilmington, North Carolina",
+        country: "United States",
+        lat: 34.2257,
+        lng: -77.9447,
+        precision: "area",
+      },
+    ],
+  },
+  {
+    title: "Fargo",
+    year: 1996,
+    director: "coen",
+    genres: ["Comedy", "Crime"],
+    filmingLocations: [
+      {
+        name: "Near 929 Central Ave NE, Minneapolis",
+        country: "United States",
+        lat: 44.9995,
+        lng: -93.2475,
+        precision: "approx",
+        note: "The King of Clubs bar",
+        source: FILM_OBLIVION_FARGO,
+      },
+      {
+        name: "501 Farwell Ave, South St. Paul",
+        country: "United States",
+        lat: 44.888,
+        lng: -93.035,
+        precision: "approx",
+        note: "The Blue Ox Motel",
+        source: FILM_OBLIVION_FARGO,
+      },
+      {
+        name: "10 Old Wildwood Rd, Mahtomedi",
+        country: "United States",
+        lat: 45.0515,
+        lng: -92.965,
+        precision: "approx",
+        note: "The Lakeside Club",
+        source: FILM_OBLIVION_FARGO,
+      },
+    ],
+  },
+  {
+    title: "The Big Lebowski",
+    year: 1998,
+    director: "coen",
+    genres: ["Comedy", "Crime"],
+    filmingLocations: [
+      {
+        name: "5227 Santa Monica Blvd, Los Angeles",
+        country: "United States",
+        lat: 34.0907,
+        lng: -118.3025,
+        precision: "approx",
+        note: "The bowling alley",
+        source: FILM_OBLIVION_COEN,
+      },
+      {
+        name: "Greystone Mansion, Beverly Hills",
+        country: "United States",
+        lat: 34.0921,
+        lng: -118.4017,
+        precision: "approx",
+        note: "Inside the Big Lebowski's mansion",
+        source: FILM_OBLIVION_COEN,
+      },
+      {
+        name: "Johnie's Coffee Shop, Los Angeles",
+        country: "United States",
+        lat: 34.0633,
+        lng: -118.3614,
+        precision: "approx",
+        note: "The coffee shop argument",
+        source: FILM_OBLIVION_COEN,
+      },
+      {
+        name: "Sheats-Goldstein House, Los Angeles",
+        country: "United States",
+        lat: 34.0935,
+        lng: -118.4363,
+        precision: "approx",
+        note: "Jackie Treehorn's house",
+        source: FILM_OBLIVION_COEN,
+      },
+      {
+        name: "Point Dume, Malibu",
+        country: "United States",
+        lat: 34.001,
+        lng: -118.806,
+        precision: "approx",
+        note: "Beach scenes",
+        source: FILM_OBLIVION_COEN,
+      },
+      {
+        name: "Torrey Road bridge, Fillmore",
+        country: "United States",
+        lat: 34.3947,
+        lng: -118.7987,
+        precision: "exact",
+        note: "The money drop",
+        source: FILM_OBLIVION_COEN,
+      },
+      {
+        name: "6521 S Sepulveda Blvd, Los Angeles",
+        country: "United States",
+        lat: 33.979,
+        lng: -118.393,
+        precision: "approx",
+        note: "The nihilists order pancakes",
+        source: FILM_OBLIVION_COEN,
+      },
+    ],
+  },
+  {
+    title: "O Brother, Where Art Thou?",
+    year: 2000,
+    director: "coen",
+    genres: ["Comedy", "Adventure"],
+    filmingLocations: [
+      {
+        name: "Canton, Mississippi",
+        country: "United States",
+        lat: 32.6126,
+        lng: -90.0368,
+        precision: "area",
+        source: wiki("O_Brother,_Where_Art_Thou%3F"),
+      },
+      {
+        name: "Vicksburg, Mississippi",
+        country: "United States",
+        lat: 32.3526,
+        lng: -90.8779,
+        precision: "area",
+        source: wiki("O_Brother,_Where_Art_Thou%3F"),
+      },
+      {
+        name: "Florence, South Carolina",
+        country: "United States",
+        lat: 34.1954,
+        lng: -79.7626,
+        precision: "area",
+        source: wiki("O_Brother,_Where_Art_Thou%3F"),
+      },
+    ],
+  },
+  {
+    title: "The Man Who Wasn't There",
+    year: 2001,
+    director: "coen",
+    genres: ["Crime", "Drama"],
+    filmingLocations: [
+      {
+        name: "Los Angeles, California",
+        country: "United States",
+        lat: 34.0522,
+        lng: -118.2437,
+        precision: "area",
+      },
+    ],
+  },
+  {
+    title: "Intolerable Cruelty",
+    year: 2003,
+    director: "coen",
+    genres: ["Comedy", "Romance"],
+    filmingLocations: [
+      {
+        name: "Los Angeles, California",
+        country: "United States",
+        lat: 34.0522,
+        lng: -118.2437,
+        precision: "area",
+      },
+    ],
+  },
+  {
+    title: "The Ladykillers",
+    year: 2004,
+    director: "coen",
+    genres: ["Comedy", "Crime"],
+    filmingLocations: [
+      {
+        name: "Natchez, Mississippi",
+        country: "United States",
+        lat: 31.5604,
+        lng: -91.4032,
+        precision: "area",
+      },
+    ],
+  },
+  {
+    title: "No Country for Old Men",
+    year: 2007,
+    director: "coen",
+    genres: ["Crime", "Thriller", "Western"],
+    filmingLocations: [
+      {
+        name: "Marfa, Texas",
+        country: "United States",
+        lat: 30.3095,
+        lng: -104.0206,
+        precision: "area",
+        source: FOCUS_FEATURES,
+      },
+      {
+        name: "Plaza Hotel, Las Vegas, New Mexico",
+        country: "United States",
+        lat: 35.5935,
+        lng: -105.228,
+        precision: "approx",
+        note: "The hotel lobby and check-in",
+        source: FILM_OBLIVION_COEN,
+      },
+      {
+        name: "E University Ave, Las Vegas, New Mexico",
+        country: "United States",
+        lat: 35.5965,
+        lng: -105.2123,
+        precision: "exact",
+        note: "The border crossing, where Moss buys a coat",
+        source: FILM_OBLIVION_COEN,
+      },
+      {
+        name: "1809 N Grand Ave, Las Vegas, New Mexico",
+        country: "United States",
+        lat: 35.6085,
+        lng: -105.2165,
+        precision: "approx",
+        note: "The Regal Motel",
+        source: FILM_OBLIVION_COEN,
+      },
+      {
+        name: "610 Douglas Ave, Las Vegas, New Mexico",
+        country: "United States",
+        lat: 35.5945,
+        lng: -105.2205,
+        precision: "approx",
+        note: "The car bomb outside the pharmacy",
+        source: FILM_OBLIVION_COEN,
+      },
+      {
+        name: "5000 Central Ave SE, Albuquerque",
+        country: "United States",
+        lat: 35.0785,
+        lng: -106.586,
+        precision: "approx",
+        note: "The Desert Sands Motel",
+        source: FILM_OBLIVION_COEN,
+      },
+    ],
+  },
+  {
+    title: "Burn After Reading",
+    year: 2008,
+    director: "coen",
+    genres: ["Comedy", "Crime"],
+    filmingLocations: [
+      {
+        name: "Brooklyn Heights, New York",
+        country: "United States",
+        lat: 40.696,
+        lng: -73.9936,
+        precision: "area",
+        note: "Washington, D.C.",
+      },
+    ],
+  },
+  {
+    title: "A Serious Man",
+    year: 2009,
+    director: "coen",
+    genres: ["Comedy", "Drama"],
+    filmingLocations: [
+      {
+        name: "Bloomington, Minnesota",
+        country: "United States",
+        lat: 44.8408,
+        lng: -93.2983,
+        precision: "area",
+      },
+    ],
+  },
+  {
+    title: "True Grit",
+    year: 2010,
+    director: "coen",
+    genres: ["Western", "Adventure"],
+    filmingLocations: [
+      {
+        name: "Santa Fe, New Mexico",
+        country: "United States",
+        lat: 35.687,
+        lng: -105.9378,
+        precision: "area",
+        source: wiki("True_Grit_(2010_film)"),
+      },
+      {
+        name: "Granger, Texas",
+        country: "United States",
+        lat: 30.7177,
+        lng: -97.4428,
+        precision: "area",
+        source: wiki("True_Grit_(2010_film)"),
+      },
+      {
+        name: "Bartlett, Texas",
+        country: "United States",
+        lat: 30.7949,
+        lng: -97.4256,
+        precision: "area",
+        source: wiki("True_Grit_(2010_film)"),
+      },
+      {
+        name: "Austin, Texas",
+        country: "United States",
+        lat: 30.2672,
+        lng: -97.7431,
+        precision: "area",
+        source: wiki("True_Grit_(2010_film)"),
+      },
+    ],
+  },
+  {
+    title: "Inside Llewyn Davis",
+    year: 2013,
+    director: "coen",
+    genres: ["Drama"],
+    filmingLocations: [
+      {
+        name: "Greenwich Village, New York",
+        country: "United States",
+        lat: 40.7336,
+        lng: -74.0027,
+        precision: "area",
+      },
+    ],
+  },
+  {
+    title: "Hail, Caesar!",
+    year: 2016,
+    director: "coen",
+    genres: ["Comedy"],
+    filmingLocations: [
+      {
+        name: "Los Angeles, California",
+        country: "United States",
+        lat: 34.0522,
+        lng: -118.2437,
+        precision: "area",
+        source: FILM_OBLIVION_COEN,
+      },
+    ],
+  },
+  {
+    title: "The Ballad of Buster Scruggs",
+    year: 2018,
+    director: "coen",
+    genres: ["Western", "Comedy"],
+    filmingLocations: [
+      {
+        name: "Mitchell, Nebraska",
+        country: "United States",
+        lat: 41.9403,
+        lng: -103.8085,
+        precision: "area",
+        note: "The Gal Who Got Rattled",
+        source: wiki("The_Ballad_of_Buster_Scruggs"),
+      },
+      {
+        name: "Telluride, Colorado",
+        country: "United States",
+        lat: 37.9375,
+        lng: -107.8123,
+        precision: "area",
+        note: "All Gold Canyon",
+        source: wiki("The_Ballad_of_Buster_Scruggs"),
       },
     ],
   },

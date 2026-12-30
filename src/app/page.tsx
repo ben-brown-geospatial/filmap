@@ -1,9 +1,5 @@
-import FilmMap from "@/components/FilmMap";
+import FilmExplorer from "@/components/FilmExplorer";
 
 export default function Home() {
-  return (
-    <main className="h-dvh w-full">
-      <FilmMap />
-    </main>
-  );
+  return <FilmExplorer />;
 }
